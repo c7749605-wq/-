@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เฮือนแก่นนคร (Huen Kaen Nakhon) | ร้านอาหารอีสานร่วมสมัย ขอนแก่น</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        isan: {
+                            cream: '#F9F6F0',      // สีครีมอบอุ่น (พื้นหลังหลัก)
+                            sand: '#EFE9DD',       // สีทรายอ่อน (พื้นหลังรอง)
+                            wood: '#5C3D2E',       // สีน้ำตาลไม้เข้ม (หัวข้อ/ปุ่มหลัก)
+                            woodLight: '#8B5E3C',  // สีน้ำตาลไม้อ่อน
+                            olive: '#4A5D23',      // สีเขียวมะกอก (ปุ่มรอง/แท็ก)
+                            oliveLight: '#6B8238',
+                            gold: '#C89D54',       // สีทองอ่อน (เส้นขอบ/ไฮไลต์)
+                            dark: '#2C241E',       // สีน้ำตาลเกือบดำ (ตัวอักษร)
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C89D54;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C3D2E;
+        }
+        /* Subtle Isan Woven Pattern Overlay */
+        .isan-pattern {
+            background-image: radial-gradient(#C89D54 0.75px, transparent 0.75px), radial-gradient(#C89D54 0.75px, #F9F6F0 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+    </style>
+</head>
+<body class="bg-isan-cream text-isan-dark font-sans antialiased selection:bg-isan-gold selection:text-white">
+
+    <!-- 1. Navbar -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-isan-cream/95 backdrop-blur-md border-b border-isan-gold/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-full bg-isan-wood flex items-center justify-center text-isan-gold border-2 border-isan-gold shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bowl-rice text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-isan-wood tracking-wide leading-none">เฮือนแก่นนคร</span>
+                        <span class="block text-xs text-isan-olive font-medium tracking-widest mt-1">HUEN KAEN NAKHON</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-isan-dark hover:text-isan-gold font-medium transition-colors">หน้าแรก</a>
+                    <a href="#menu" class="text-isan-dark hover:text-isan-gold font-medium transition-colors">เมนูแนะนำ</a>
+                    <a href="#atmosphere" class="text-isan-dark hover:text-isan-gold font-medium transition-colors">บรรยากาศร้าน</a>
+                    <a href="#reviews" class="text-isan-dark hover:text-isan-gold font-medium transition-colors">รีวิวลูกค้า</a>
+                    <a href="#contact" class="text-isan-dark hover:text-isan-gold font-medium transition-colors">ติดต่อเรา</a>
+                </nav>
+
+                <!-- Action Buttons (Desktop) -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <button onclick="openReserveModal()" class="px-5 py-2.5 rounded-full bg-isan-wood hover:bg-isan-woodLight text-white font-medium text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check text-isan-gold"></i>
+                        <span>จองโต๊ะ</span>
+                    </button>
+                    <button onclick="openDeliveryModal()" class="px-4 py-2.5 rounded-full bg-isan-olive hover:bg-isan-oliveLight text-white font-medium text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        <span>สั่งด่วน</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <button onclick="openDeliveryModal()" class="p-2.5 rounded-full bg-isan-olive text-white text-xs font-medium shadow">
+                        <i class="fa-solid fa-motorcycle"></i> สั่งอาหาร
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-lg text-isan-wood hover:bg-isan-sand focus:outline-none" aria-label="เปิดเมนู">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-isan-cream border-t border-isan-gold/20 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-isan-dark hover:bg-isan-sand">หน้าแรก</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-isan-dark hover:bg-isan-sand">เมนูแนะนำ</a>
+            <a href="#atmosphere" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-isan-dark hover:bg-isan-sand">บรรยากาศร้าน</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-isan-dark hover:bg-isan-sand">รีวิวลูกค้า</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-isan-dark hover:bg-isan-sand">ติดต่อเรา</a>
+            <div class="pt-3 border-t border-isan-gold/20 flex flex-col gap-2">
+                <button onclick="toggleMobileMenu(); openReserveModal();" class="w-full py-3 rounded-xl bg-isan-wood text-white font-medium text-center shadow">
+                    <i class="fa-regular fa-calendar-check mr-2 text-isan-gold"></i>จองโต๊ะล่วงหน้า
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative pt-20 min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1920&q=80" 
+                 alt="สำรับอาหารอีสานร่วมสมัย เฮือนแก่นนคร" 
+                 class="w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite]"
+                 onerror="this.src='https://placehold.co/1920x1080/5C3D2E/F9F6F0?text=Huen+Kaen+Nakhon'">
+            <div class="absolute inset-0 bg-gradient-to-r from-isan-dark/90 via-isan-dark/75 to-isan-dark/40"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-white">
+            <div class="max-w-2xl space-y-6">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-isan-gold/20 border border-isan-gold/50 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-isan-gold animate-ping"></span>
+                    <span class="text-isan-gold text-sm font-medium tracking-wide">เปิดให้บริการทุกวัน 10:30 - 22:00 น. • ริมบึงแก่นนคร</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                    รสชาติอีสานแท้ <br>
+                    <span class="text-isan-gold">ในบรรยากาศที่คิดถึง</span> <br>
+                    ใจกลางขอนแก่น
+                </h1>
+
+                <p class="font-body text-lg sm:text-xl text-isan-cream/90 leading-relaxed font-light">
+                    สัมผัสเสน่ห์อาหารอีสานต้นตำรับที่พิถีพิถันทุกขั้นตอน คัดสรรวัตถุดิบท้องถิ่นคุณภาพเยี่ยม 
+                    เสิร์ฟในเรือนไม้ร่วมสมัยโปร่งสบาย ริมวิวบึงแก่นนคร
+                </p>
+
+                <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                    <button onclick="openReserveModal()" class="px-8 py-4 rounded-full bg-isan-gold hover:bg-amber-500 text-isan-dark font-bold text-base shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check text-lg"></i>
+                        <span>จองโต๊ะล่วงหน้า</span>
+                    </button>
+                    <a href="#menu" class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-medium text-base transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>ดูเมนูแนะนำ</span>
+                    </a>
+                </div>
+
+                <!-- Quick Highlights -->
+                <div class="pt-8 grid grid-cols-3 gap-4 border-t border-white/15 max-w-lg">
+                    <div>
+                        <p class="text-2xl font-bold text-isan-gold">100%</p>
+                        <p class="text-xs text-isan-cream/80">วัตถุดิบท้องถิ่นคัดพิเศษ</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-isan-gold">4.9 ★</p>
+                        <p class="text-xs text-isan-cream/80">คะแนนรีวิวจากลูกค้า</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-isan-gold">VIP</p>
+                        <p class="text-xs text-isan-cream/80">ห้องจัดเลี้ยงและโซนสวน</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Signature Menu Section -->
+    <section id="menu" class="py-20 bg-isan-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-isan-olive font-semibold tracking-wider uppercase text-sm">SIGNATURE MENU</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-isan-wood mt-2">สำรับเด็ดประจำเฮือน</h2>
+                <div class="w-20 h-1 bg-isan-gold mx-auto my-4 rounded-full"></div>
+                <p class="font-body text-isan-dark/80 text-base sm:text-lg">
+                    รวมเมนูซิกเนเจอร์ที่ผสมผสานภูมิปัญญาอาหารอีสานดั้งเดิมเข้ากับการนำเสนออย่างร่วมสมัย
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" id="menu-filters">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-isan-wood text-white shadow-md">
+                    ทั้งหมด (8)
+                </button>
+                <button data-category="grill" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-isan-sand text-isan-dark hover:bg-isan-gold/30">
+                    เมนูย่าง/ทอด
+                </button>
+                <button data-category="somtum" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-isan-sand text-isan-dark hover:bg-isan-gold/30">
+                    ส้มตำ/ยำ
+                </button>
+                <button data-category="soup" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-isan-sand text-isan-dark hover:bg-isan-gold/30">
+                    ต้ม/แกง/แจ่วฮ้อน
+                </button>
+                <button data-category="drink" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-isan-sand text-isan-dark hover:bg-isan-gold/30">
+                    เครื่องดื่ม & ของหวาน
+                </button>
+            </div>
+
+            <!-- Menu Grid (Populated via JS) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Menu cards will be rendered here -->
+            </div>
+
+            <!-- Order Note -->
+            <div class="mt-14 text-center bg-isan-sand/80 rounded-2xl p-6 sm:p-8 border border-isan-gold/30 max-w-3xl mx-auto">
+                <p class="text-isan-wood font-medium text-lg mb-2">อยากทานที่บ้านหรือที่ทำงานในเมืองขอนแก่น?</p>
+                <p class="font-body text-isan-dark/80 text-sm mb-5">สั่งอาหารส่งตรงถึงหน้าบ้าน รวดเร็ว ร้อนๆ เหมือนทานที่ร้าน ผ่านแอปพลิเคชันชั้นนำ</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="openDeliveryModal()" class="px-6 py-3 rounded-full bg-isan-olive hover:bg-isan-oliveLight text-white font-medium text-sm shadow transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i> สั่งเดลิเวอรี (GrabFood / LINE MAN)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Atmosphere & Reviews Section -->
+    <section id="atmosphere" class="py-20 bg-isan-sand/60 border-y border-isan-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Atmosphere Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-isan-olive font-semibold tracking-wider uppercase text-sm">OUR ATMOSPHERE</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-isan-wood mt-2">บรรยากาศอบอุ่น ริมบึงแก่นนคร</h2>
+                </div>
+                <p class="font-body text-isan-dark/80 max-w-md text-base">
+                    เลือกมุมโปรดของคุณ ไม่ว่าจะเป็นโซนห้องแอร์เรือนไม้สุดหรู หรือโซนสวนร่มรื่นรับลมเย็นสบายช่วงเย็น
+                </p>
+            </div>
+
+            <!-- Atmosphere Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+                <!-- Card 1: Garden Zone -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-80">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" 
+                         alt="โซนสวนริมบึงแก่นนคร" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/4A5D23/F9F6F0?text=Garden+Zone'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-isan-dark/90 via-isan-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 p-6 text-white">
+                        <span class="px-3 py-1 rounded-full bg-isan-olive text-xs font-medium mb-2 inline-block">Outdoor Zone</span>
+                        <h3 class="text-xl font-bold">โซนสวนริมบึงแก่นนคร</h3>
+                        <p class="font-body text-sm text-isan-cream/90 mt-1">รับลมธรรมชาติ ชมวิวพระอาทิตย์ตก เหมาะสำหรับสังสรรค์กับเพื่อนและครอบครัว</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Air-con Wooden House -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-80">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" 
+                         alt="โซนห้องแอร์เรือนไม้ร่วมสมัย" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/5C3D2E/F9F6F0?text=Indoor+Zone'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-isan-dark/90 via-isan-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 p-6 text-white">
+                        <span class="px-3 py-1 rounded-full bg-isan-gold text-isan-dark text-xs font-bold mb-2 inline-block">Indoor Air-Con</span>
+                        <h3 class="text-xl font-bold">โซนห้องแอร์เรือนไม้</h3>
+                        <p class="font-body text-sm text-isan-cream/90 mt-1">ตกแต่งด้วยงานจักสานและผ้าทอพื้นเมืองขอนแก่น เย็นสบายตลอดวัน</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: VIP Private Room -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-lg h-80">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" 
+                         alt="ห้องจัดเลี้ยง VIP" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/800x600/8B5E3C/F9F6F0?text=VIP+Room'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-isan-dark/90 via-isan-dark/20 to-transparent"></div>
+                    <div class="absolute bottom-0 p-6 text-white">
+                        <span class="px-3 py-1 rounded-full bg-isan-wood text-isan-gold border border-isan-gold text-xs font-medium mb-2 inline-block">Private & VIP</span>
+                        <h3 class="text-xl font-bold">ห้องรับรองส่วนตัว (VIP)</h3>
+                        <p class="font-body text-sm text-isan-cream/90 mt-1">รองรับ 10-25 ท่าน เป็นส่วนตัว เหมาะสำหรับรับรองแขกและเลี้ยงฉลอง</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews Sub-section -->
+            <div id="reviews" class="pt-6">
+                <div class="text-center mb-10">
+                    <span class="text-isan-olive font-semibold tracking-wider uppercase text-sm">TESTIMONIALS</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-isan-wood mt-1">เสียงตอบรับจากผู้มาเยือน</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Review 1 -->
+                    <div class="bg-isan-cream p-6 rounded-2xl shadow-sm border border-isan-gold/25 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-isan-gold text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="font-body text-isan-dark/90 italic leading-relaxed">
+                                "มาขอนแก่นทีไรต้องแวะร้านนี้ตลอด ไก่ย่างเขาสวนกวางหนังกรอบเนื้อนุ่มมาก ตำหลวงพระบางนัวสุดๆ บรรยากาศริมบึงช่วงเย็นคือดีมาก พนักงานบริการน่ารักเป็นกันเอง"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 mt-6 pt-4 border-t border-isan-gold/15">
+                            <div class="w-10 h-10 rounded-full bg-isan-wood text-isan-gold flex items-center justify-center font-bold">ณ</div>
+                            <div>
+                                <p class="font-semibold text-sm text-isan-wood">คุณณัฐพล วงศ์สุวรรณ</p>
+                                <p class="text-xs text-isan-dark/60">นักท่องเที่ยวจากกรุงเทพฯ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="bg-isan-cream p-6 rounded-2xl shadow-sm border border-isan-gold/25 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-isan-gold text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="font-body text-isan-dark/90 italic leading-relaxed">
+                                "พาครอบครัวมาทานวันหยุด ประทับใจแจ่วฮ้อนหมูคุโรบูตะ น้ำซุปหอมสมุนไพรเข้มข้น ร้านสะอาด ถ่ายรูปสวยทุกมุม เป็นร้านอาหารอีสานที่ยกระดับได้ลงตัวมากครับ"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 mt-6 pt-4 border-t border-isan-gold/15">
+                            <div class="w-10 h-10 rounded-full bg-isan-olive text-white flex items-center justify-center font-bold">ก</div>
+                            <div>
+                                <p class="font-semibold text-sm text-isan-wood">คุณกมลชนก ศรีขอนแก่น</p>
+                                <p class="text-xs text-isan-dark/60">ลูกค้าประจำในเมืองขอนแก่น</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="bg-isan-cream p-6 rounded-2xl shadow-sm border border-isan-gold/25 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-isan-gold text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="font-body text-isan-dark/90 italic leading-relaxed">
+                                "ใช้บริการห้อง VIP รับรองแขกผู้ใหญ่ อาหารออกไว รสชาติถูกปากทุกคน ต้มแซ่บกระดูกอ่อนซดคล่องคอ ตบท้ายด้วยชาไทยใบเตยหอมละมุน แนะนำเลยค่ะ"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 mt-6 pt-4 border-t border-isan-gold/15">
+                            <div class="w-10 h-10 rounded-full bg-isan-gold text-isan-dark flex items-center justify-center font-bold">พ</div>
+                            <div>
+                                <p class="font-semibold text-sm text-isan-wood">คุณแพรวา จันทร์เพ็ญ</p>
+                                <p class="text-xs text-isan-dark/60">รีวิวผ่าน Google Maps</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Inline Reservation Section (ในหน้าเว็บ + เชื่อมกับ Modal) -->
+    <section id="reservation" class="py-20 bg-isan-cream isan-pattern">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-isan-gold/30 grid grid-cols-1 lg:grid-cols-5">
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-2 bg-isan-wood text-white p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-isan-gold text-xs font-semibold tracking-widest uppercase">RESERVATION</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold mt-2">สำรองที่นั่งล่วงหน้า</h3>
+                        <p class="font-body text-isan-cream/80 text-sm mt-3 leading-relaxed">
+                            เพื่อความสะดวกและเลือกมุมที่นั่งที่ดีที่สุด โดยเฉพาะช่วงเย็นวันศุกร์-อาทิตย์ แนะนำให้สำรองโต๊ะล่วงหน้า
+                        </p>
+
+                        <div class="mt-8 space-y-4 text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-clock text-isan-gold mt-1"></i>
+                                <div>
+                                    <p class="font-semibold">เวลาเปิดให้บริการ</p>
+                                    <p class="text-isan-cream/80">ทุกวัน 10:30 – 22:00 น.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-phone text-isan-gold mt-1"></i>
+                                <div>
+                                    <p class="font-semibold">โทรจองด่วน</p>
+                                    <p class="text-isan-cream/80">043-228-999 / 089-712-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-users text-isan-gold mt-1"></i>
+                                <div>
+                                    <p class="font-semibold">จัดเลี้ยงหมู่คณะ</p>
+                                    <p class="text-isan-cream/80">รองรับสูงสุด 120 ท่าน มีที่จอดรถกว้างขวาง</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/15">
+                        <p class="text-xs text-isan-gold">* ทางร้านสงวนสิทธิ์เก็บโต๊ะไว้ให้ 15 นาทีหลังเวลาที่จอง</p>
+                    </div>
+                </div>
+
+                <!-- Right Form Panel -->
+                <div class="lg:col-span-3 p-8 sm:p-10">
+                    <form id="inline-reserve-form" onsubmit="handleReservationSubmit(event, 'inline')" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-isan-dark mb-1">ชื่อผู้จอง <span class="text-red-500">*</span></label>
+                                <input type="text" name="name" required placeholder="เช่น คุณสมชาย" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-isan-gold focus:ring-2 focus:ring-isan-gold/30 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-isan-dark mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                                <input type="tel" name="phone" required placeholder="08X-XXX-XXXX" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-isan-gold focus:ring-2 focus:ring-isan-gold/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-isan-dark mb-1">วันที่ <span class="text-red-500">*</span></label>
+                                <input type="date" name="date" required class="reserve-date-input w-full px-3 py-2.5 rounded-xl border border-gray-300 focus:border-isan-gold focus:ring-2 focus:ring-isan-gold/30 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-isan-dark mb-1">เวลา <span class="text-red-500">*</span></label>
+                                <select name="time" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 focus:border-isan-gold focus:ring-2 focus:ring-isan-gold/30 outline-none transition bg-white">
+                                    <option value="11:30">11:30 น.</option>
+                                    <option value="12:30">12:30 น.</option>
+                                    <option value="17:30">17:30 น.</option>
+                                    <option value="18:30" selected>18:30 น.</option>
+                                    <option value="19:30">19:30 น.</option>
+                                    <option value="20:30">20:30 น.</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-isan-dark mb-1">จำนวน (ท่าน) <span class="text-red-500">*</span></label>
+                                <input type="number" name="guests" min="1" max="50" value="4" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 focus:border-isan-gold focus:ring-2 focus:ring-isan-gold/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-isan-dark mb-1">เลือกโซนที่นั่ง</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="zone" value="โซนสวนริมบึงแก่นนคร" class="peer sr-only" checked>
+                                    <div class="p-3 rounded-xl border border-gray-200 peer-checked:border-isan-olive peer-checked:bg-isan-olive/10 text-center transition">
+                                        <i class="fa-solid fa-tree text-isan-olive block mb-1"></i>
+                                        <span class="text-xs font-medium">โซนสวนริมบึง</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="zone" value="โซนห้องแอร์เรือนไม้" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-gray-200 peer-checked:border-isan-wood peer-checked:bg-isan-wood/10 text-center transition">
+                                        <i class="fa-solid fa-snowflake text-isan-wood block mb-1"></i>
+                                        <span class="text-xs font-medium">ห้องแอร์เรือนไม้</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="zone" value="ห้องส่วนตัว VIP" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-gray-200 peer-checked:border-isan-gold peer-checked:bg-isan-gold/15 text-center transition">
+                                        <i class="fa-solid fa-crown text-isan-gold block mb-1"></i>
+                                        <span class="text-xs font-medium">ห้อง VIP ส่วนตัว</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-isan-dark mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                            <input type="text" name="note" placeholder="เช่น ขอเก้าอี้เด็ก, แพ้อาหารทะเล, วันเกิด" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-isan-gold focus:ring-2 focus:ring-isan-gold/30 outline-none transition">
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-isan-wood hover:bg-isan-woodLight text-white font-semibold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 mt-2">
+                            <i class="fa-solid fa-check-circle text-isan-gold"></i>
+                            <span>ยืนยันการจองโต๊ะ</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Location & Footer -->
+    <footer id="contact" class="bg-isan-dark text-isan-cream pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-isan-wood flex items-center justify-center text-isan-gold border border-isan-gold">
+                            <i class="fa-solid fa-bowl-rice"></i>
+                        </div>
+                        <div>
+                            <span class="block text-lg font-bold text-white leading-none">เฮือนแก่นนคร</span>
+                            <span class="block text-[10px] text-isan-gold tracking-widest mt-1">HUEN KAEN NAKHON</span>
+                        </div>
+                    </div>
+                    <p class="font-body text-sm text-isan-cream/75 leading-relaxed">
+                        ร้านอาหารอีสานร่วมสมัยใจกลางเมืองขอนแก่น เสิร์ฟความอร่อยต้นตำรับคู่บรรยากาศอบอุ่นริมบึงแก่นนคร
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#contact" onclick="showToast('เปิดหน้า Facebook: เฮือนแก่นนคร ขอนแก่น')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-isan-gold hover:text-isan-dark flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#contact" onclick="showToast('เปิดหน้า Instagram: @huenkaennakhon')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-isan-gold hover:text-isan-dark flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#contact" onclick="showToast('แอดไลน์ร้าน: @huenkaennakhon')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-isan-gold hover:text-isan-dark flex items-center justify-center transition"><i class="fa-brands fa-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- Location & Hours -->
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-isan-gold">ที่ตั้ง & เวลาเปิด-ปิด</h4>
+                    <p class="font-body text-sm text-isan-cream/80 flex items-start gap-2.5">
+                        <i class="fa-solid fa-location-dot text-isan-gold mt-1"></i>
+                        <span>199/8 ถนนรอบบึงแก่นนคร ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000</span>
+                    </p>
+                    <p class="font-body text-sm text-isan-cream/80 flex items-center gap-2.5">
+                        <i class="fa-regular fa-clock text-isan-gold"></i>
+                        <span>เปิดทุกวัน: 10:30 – 22:00 น.</span>
+                    </p>
+                    <p class="font-body text-sm text-isan-cream/80 flex items-center gap-2.5">
+                        <i class="fa-solid fa-square-parking text-isan-gold"></i>
+                        <span>มีที่จอดรถหน้าร้านและด้านข้างกว่า 40 คัน</span>
+                    </p>
+                </div>
+
+                <!-- Contact & Map -->
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-isan-gold">ติดต่อสอบถาม & นำทาง</h4>
+                    <p class="font-body text-sm text-isan-cream/80 flex items-center gap-2.5">
+                        <i class="fa-solid fa-phone text-isan-gold"></i>
+                        <a href="tel:043228999" class="hover:text-isan-gold transition">043-228-999</a>
+                    </p>
+                    <p class="font-body text-sm text-isan-cream/80 flex items-center gap-2.5">
+                        <i class="fa-solid fa-mobile-screen text-isan-gold"></i>
+                        <a href="tel:0897124567" class="hover:text-isan-gold transition">089-712-4567 (สายด่วนจองโต๊ะ)</a>
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://maps.google.com/?q=Bueng+Kaen+Nakhon+Khon+Kaen" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-isan-gold hover:text-isan-dark text-white text-sm font-medium transition border border-white/15">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>เปิดแผนที่ Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Online Delivery -->
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-isan-gold">สั่งอาหารออนไลน์ (Delivery)</h4>
+                    <p class="font-body text-sm text-isan-cream/75">จัดส่งทั่วเขตเทศบาลนครขอนแก่น กังสดาล และกังสดาล มข.</p>
+                    <div class="flex flex-col space-y-2.5 pt-1">
+                        <a href="https://food.grab.com/th/th/" target="_blank" rel="noopener noreferrer" 
+                           class="px-4 py-2.5 rounded-xl bg-[#00B14F] hover:bg-[#009944] text-white text-sm font-semibold flex items-center justify-between transition shadow">
+                            <span>สั่งผ่าน GrabFood</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <a href="https://lineman.line.me/" target="_blank" rel="noopener noreferrer" 
+                           class="px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b04b] text-white text-sm font-semibold flex items-center justify-between transition shadow">
+                            <span>สั่งผ่าน LINE MAN</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-isan-cream/50 gap-4">
+                <p>© 2026 เฮือนแก่นนคร (Huen Kaen Nakhon) ขอนแก่น. สงวนลิขสิทธิ์.</p>
+                <div class="flex space-x-6">
+                    <a href="#home" class="hover:text-isan-gold">หน้าแรก</a>
+                    <a href="#menu" class="hover:text-isan-gold">เมนูอาหาร</a>
+                    <button onclick="openReserveModal()" class="hover:text-isan-gold">จองโต๊ะ</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS & NOTIFICATIONS ================= -->
+
+    <!-- Reservation Modal (Pop-up เมื่อกดปุ่มจองโต๊ะจาก Navbar หรือ Hero) -->
+    <div id="reserve-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-isan-gold/30 animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-isan-wood px-6 py-4 flex justify-between items-center text-white">
+                <div class="flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-isan-gold text-lg"></i>
+                    <h3 class="font-bold text-lg">จองโต๊ะล่วงหน้า - เฮือนแก่นนคร</h3>
+                </div>
+                <button onclick="closeReserveModal()" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="modal-reserve-form" onsubmit="handleReservationSubmit(event, 'modal')" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-isan-dark mb-1">ชื่อผู้จอง <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required placeholder="ระบุชื่อของคุณ" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-isan-gold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-isan-dark mb-1">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                        <input type="tel" name="phone" required placeholder="08X-XXX-XXXX" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-isan-gold outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-isan-dark mb-1">วันที่ <span class="text-red-500">*</span></label>
+                        <input type="date" name="date" required class="reserve-date-input w-full px-2.5 py-2 rounded-xl border border-gray-300 focus:border-isan-gold outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-isan-dark mb-1">เวลา <span class="text-red-500">*</span></label>
+                        <select name="time" class="w-full px-2.5 py-2 rounded-xl border border-gray-300 focus:border-isan-gold outline-none text-sm bg-white">
+                            <option value="11:30">11:30 น.</option>
+                            <option value="12:30">12:30 น.</option>
+                            <option value="17:30">17:30 น.</option>
+                            <option value="18:30" selected>18:30 น.</option>
+                            <option value="19:30">19:30 น.</option>
+                            <option value="20:30">20:30 น.</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-isan-dark mb-1">จำนวนคน <span class="text-red-500">*</span></label>
+                        <input type="number" name="guests" min="1" max="50" value="2" required class="w-full px-2.5 py-2 rounded-xl border border-gray-300 focus:border-isan-gold outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-isan-dark mb-1">โซนที่นั่ง</label>
+                    <select name="zone" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-isan-gold outline-none bg-white text-sm">
+                        <option value="โซนสวนริมบึงแก่นนคร">โซนสวนริมบึงแก่นนคร (Outdoor)</option>
+                        <option value="โซนห้องแอร์เรือนไม้">โซนห้องแอร์เรือนไม้ (Indoor)</option>
+                        <option value="ห้องส่วนตัว VIP">ห้องส่วนตัว VIP (10-25 ท่าน)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-isan-wood hover:bg-isan-woodLight text-white font-semibold shadow-md transition">
+                    ยืนยันการจองโต๊ะ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal (แจ้งเตือนยืนยันการจองสำเร็จ) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-isan-gold">
+            <div class="w-16 h-16 rounded-full bg-isan-olive/15 text-isan-olive flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-isan-wood">จองโต๊ะสำเร็จ!</h3>
+            <p class="font-body text-sm text-isan-dark/80 mt-1">ขอบคุณที่เลือกใช้บริการ เฮือนแก่นนคร ขอนแก่น</p>
+            
+            <div id="booking-summary" class="mt-5 bg-isan-cream rounded-2xl p-4 text-left text-sm space-y-2 border border-isan-gold/30">
+                <!-- Summary details injected by JS -->
+            </div>
+
+            <button onclick="closeConfirmModal()" class="mt-6 w-full py-3 rounded-xl bg-isan-wood hover:bg-isan-woodLight text-white font-semibold transition">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- Delivery Quick Modal -->
+    <div id="delivery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-isan-gold/30">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-bold text-lg text-isan-wood">สั่งอาหารเดลิเวอรี</span>
+                <button onclick="closeDeliveryModal()" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <p class="font-body text-sm text-isan-dark/80 mb-5">เลือกช่องทางสั่งอาหารด่วน ส่งตรงถึงบ้านคุณในเขตเมืองขอนแก่น</p>
+            <div class="space-y-3">
+                <a href="https://food.grab.com/th/th/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#00B14F] text-white font-semibold flex items-center justify-between hover:opacity-95 transition">
+                    <span>สั่งผ่าน GrabFood</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="https://lineman.line.me/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#06C755] text-white font-semibold flex items-center justify-between hover:opacity-95 transition">
+                    <span>สั่งผ่าน LINE MAN</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="tel:043228999" class="w-full py-3 px-4 rounded-xl bg-isan-wood text-white font-semibold flex items-center justify-between hover:opacity-95 transition">
+                    <span>โทรสั่งที่ร้าน (043-228-999)</span>
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-isan-dark text-white px-5 py-3 rounded-xl shadow-xl border border-isan-gold/40 flex items-center gap-3 text-sm">
+        <i class="fa-solid fa-circle-info text-isan-gold"></i>
+        <span id="toast-msg">ข้อความแจ้งเตือน</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. ข้อมูลเมนูอาหารซิกเนเจอร์ (ใช้รูปภาพจาก Unsplash ที่สื่อถึงอาหารไทย/อีสาน)
+        const menuItems = [
+            {
+                id: 1,
+                name: "ไก่ย่างเขาสวนกวางสูตรเฮือนแก่น",
+                category: "grill",
+                categoryLabel: "เมนูย่าง/ทอด",
+                price: "240.-",
+                badge: "ขายดีอันดับ 1",
+                desc: "ไก่บ้านหมักสมุนไพรพื้นบ้านข้ามคืน ย่างเตาถ่านไฟอ่อนจนหนังกรอบสีทอง เนื้อนุ่มฉ่ำ เสิร์ฟพร้อมน้ำจิ้มแจ่วสูตรโบราณ",
+                image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "ตำหลวงพระบางปลาร้านัว",
+                category: "somtum",
+                categoryLabel: "ส้มตำ/ยำ",
+                price: "120.-",
+                badge: "แนะนำ",
+                desc: "มะละกอฝานเส้นบางกรอบ ตำคลุกเคล้าน้ำปลาร้าต้มสุกปรุงพิเศษ มะเขือเทศราชินี และกะปิหอม เสิร์ฟคู่แคบหมูไร้มัน",
+                image: "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "ต้มแซ่บกระดูกอ่อนใบมะขามอ่อน",
+                category: "soup",
+                categoryLabel: "ต้ม/แกง/แจ่วฮ้อน",
+                price: "180.-",
+                badge: "ซดคล่องคอ",
+                desc: "กระดูกหมูอ่อนเคี่ยวจนเปื่อยนุ่มละลายในปาก น้ำซุปหอมข้าวคั่ว พริกแห้งคั่ว และยอดมะขามอ่อนรสเปรี้ยวกลมกล่อม",
+                image: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "แจ่วฮ้อนหมูคุโรบูตะชุดใหญ่",
+                category: "soup",
+                categoryLabel: "ต้ม/แกง/แจ่วฮ้อน",
+                price: "350.-",
+                badge: "Signature",
+                desc: "หมูคุโรบูตะสไลซ์บางนุ่มพร้อมชุดผักพื้นบ้านอีสาน น้ำซุปแจ่วฮ้อนสมุนไพรหอมข่าตะไคร้ใบมะกรูด เสิร์ฟในหม้อดินเผา",
+                image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "เสือร้องไห้ย่างถ่านจิ้มแจ่วขม",
+                category: "grill",
+                categoryLabel: "เมนูย่าง/ทอด",
+                price: "260.-",
+                badge: "",
+                desc: "เนื้อเสือร้องไห้ติดมันแทรกกำลังดี ย่างระดับ Medium Rare หอมกลิ่นถ่านไม้ เสิร์ฟพร้อมแจ่วเพี้ยขมและแจ่วพริกป่น",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "ลาบเป็ดอุดรกรอบเครื่องสมุนไพร",
+                category: "somtum",
+                categoryLabel: "ส้มตำ/ยำ",
+                price: "160.-",
+                badge: "",
+                desc: "เนื้อเป็ดสับละเอียดคั่วสุกหอม หนังเป็ดเจียวกรอบ คลุกเคล้าข้าวคั่วใหม่ หอมแดง และใบมะกรูดทอดกรอบ",
+                image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "ชาไทยใบเตยหอมเย็น",
+                category: "drink",
+                categoryLabel: "เครื่องดื่ม & ของหวาน",
+                price: "85.-",
+                badge: "ดับเผ็ด",
+                desc: "ชาไทยเข้มข้นผสานกลิ่นหอมละมุนของน้ำใบเตยคั้นสด ท็อปด้วยฟองนมนุ่มและใบเตยสด หวานกำลังดีช่วยตัดรสเผ็ด",
+                image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "อัญชันมะนาวน้ำผึ้งป่าขอนแก่น",
+                category: "drink",
+                categoryLabel: "เครื่องดื่ม & ของหวาน",
+                price: "80.-",
+                badge: "สดชื่น",
+                desc: "ดอกอัญชันออร์แกนิกสีสวย ตัดกับความเปรี้ยวสดชื่นของมะนาวแป้นและน้ำผึ้งป่าเดือนห้า",
+                image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // 2. ฟังก์ชันแสดงรายการเมนูอาหาร
+        const menuGrid = document.getElementById('menu-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderMenu(category = 'all') {
+            menuGrid.innerHTML = '';
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            filtered.forEach(item => {
+                const badgeHTML = item.badge 
+                    ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-isan-gold text-isan-dark text-xs font-bold shadow-md">${item.badge}</span>` 
+                    : '';
+
+                const card = `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-isan-gold/20 flex flex-col group">
+                        <div class="relative h-52 overflow-hidden bg-isan-sand">
+                            <img src="${item.image}" alt="${item.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                 onerror="this.src='https://placehold.co/600x400/EFE9DD/5C3D2E?text=Huen+Kaen+Nakhon'">
+                            ${badgeHTML}
+                            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-isan-dark/80 backdrop-blur-sm text-isan-gold font-bold text-base">
+                                ${item.price}
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-medium text-isan-olive">${item.categoryLabel}</span>
+                                <h3 class="text-lg font-bold text-isan-wood mt-1 group-hover:text-isan-woodLight transition-colors">${item.name}</h3>
+                                <p class="font-body text-sm text-isan-dark/75 mt-2 line-clamp-3 leading-relaxed">${item.desc}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                <button onclick="openReserveModal()" class="text-xs font-semibold text-isan-wood hover:text-isan-gold flex items-center gap-1 transition">
+                                    <i class="fa-regular fa-calendar-plus"></i> จองโต๊ะทานเมนูนี้
+                                </button>
+                                <button onclick="openDeliveryModal()" class="w-8 h-8 rounded-full bg-isan-cream hover:bg-isan-olive hover:text-white text-isan-olive flex items-center justify-center transition" title="สั่งเดลิเวอรี">
+                                    <i class="fa-solid fa-bag-shopping text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                menuGrid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+
+        // Event Listeners สำหรับปุ่มกรองหมวดหมู่
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-isan-wood', 'text-white', 'shadow-md');
+                    b.classList.add('bg-isan-sand', 'text-isan-dark');
+                });
+                // Set active style
+                btn.classList.remove('bg-isan-sand', 'text-isan-dark');
+                btn.classList.add('bg-isan-wood', 'text-white', 'shadow-md');
+
+                const selectedCategory = btn.getAttribute('data-category');
+                renderMenu(selectedCategory);
+            });
+        });
+
+        // 3. ตั้งค่าวันที่เริ่มต้นเป็นวันนี้สำหรับฟอร์มจองโต๊ะ
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('.reserve-date-input').forEach(input => {
+                input.value = today;
+                input.min = today;
+            });
+        }
+
+        // 4. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // 5. Modal Controls
+        const reserveModal = document.getElementById('reserve-modal');
+        const confirmModal = document.getElementById('confirm-modal');
+        const deliveryModal = document.getElementById('delivery-modal');
+
+        function openReserveModal() {
+            reserveModal.classList.remove('hidden');
+            reserveModal.classList.add('flex');
+        }
+        function closeReserveModal() {
+            reserveModal.classList.add('hidden');
+            reserveModal.classList.remove('flex');
+        }
+
+        function openDeliveryModal() {
+            deliveryModal.classList.remove('hidden');
+            deliveryModal.classList.add('flex');
+        }
+        function closeDeliveryModal() {
+            deliveryModal.classList.add('hidden');
+            deliveryModal.classList.remove('flex');
+        }
+
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        // ปิด Modal เมื่อคลิกพื้นหลังสีดำ
+        [reserveModal, confirmModal, deliveryModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+        });
+
+        // 6. จัดการการส่งฟอร์มจองโต๊ะ (ทั้งแบบ Inline และแบบ Modal)
+        function handleReservationSubmit(event, source) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const date = formData.get('date');
+            const time = formData.get('time');
+            const guests = formData.get('guests');
+            const zone = formData.get('zone');
+            const note = formData.get('note') || '-';
+
+            // แปลงวันที่ให้อ่านง่ายแบบไทย
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('th-TH', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            // สร้างรหัสการจองสุ่ม
+            const bookingCode = 'HKN-' + Math.floor(1000 + Math.random() * 9000);
+
+            // แสดงรายละเอียดใน Confirmation Modal
+            const summaryBox = document.getElementById('booking-summary');
+            summaryBox.innerHTML = `
+                <div class="flex justify-between border-b border-isan-gold/20 pb-2">
+                    <span class="text-isan-dark/70">รหัสการจอง:</span>
+                    <span class="font-bold text-isan-wood">${bookingCode}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-isan-dark/70">ชื่อผู้จอง:</span>
+                    <span class="font-semibold">${name}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-isan-dark/70">เบอร์โทร:</span>
+                    <span class="font-semibold">${phone}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-isan-dark/70">วัน-เวลา:</span>
+                    <span class="font-semibold">${formattedDate} เวลา ${time} น.</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-isan-dark/70">จำนวน / โซน:</span>
+                    <span class="font-semibold">${guests} ท่าน (${zone})</span>
+                </div>
+                ${note !== '-' ? `<div class="pt-1 text-xs text-isan-olive">หมายเหตุ: ${note}</div>` : ''}
+            `;
+
+            if (source === 'modal') {
+                closeReserveModal();
+            }
+            form.reset();
+            setDefaultDates();
+
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        // 7. Toast Notification Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            setDefaultDates();
+        });
+    </script>
+</body>
+</html>
